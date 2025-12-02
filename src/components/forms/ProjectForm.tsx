@@ -35,9 +35,12 @@ export default function ProjectForm({ isOpen, onClose }: ProjectFormProps) {
 
     insertProject(
       {
+        title: formData.name, // Using name as title
         name: formData.name,
         description: formData.description || undefined,
         status: formData.status,
+        priority: 'medium', // Default priority
+        progress: 0, // Default progress
         budget: formData.budget ? parseFloat(formData.budget) : undefined,
         revenue_goal: formData.revenue_goal ? parseFloat(formData.revenue_goal) : undefined,
         start_date: formData.start_date || undefined,

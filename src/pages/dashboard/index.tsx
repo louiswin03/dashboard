@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Sparkles,
 } from 'lucide-react';
-import StatCard from '../../components/dashboard/StatCard';
 import RevenueChart from '../../components/dashboard/RevenueChart';
 import PortfolioWidget from '../../components/dashboard/PortfolioWidget';
 import GoalsWidget from '../../components/dashboard/GoalsWidget';
@@ -23,6 +22,7 @@ import {
   useEvents,
 } from '../../hooks/useSupabase';
 import { useMemo } from 'react';
+import { formatCurrency } from '../../utils';
 
 export default function Dashboard() {
   const { data: user } = useUser();
@@ -30,16 +30,16 @@ export default function Dashboard() {
   const userName = user?.user_metadata?.first_name || user?.user_metadata?.full_name || 'Entrepreneur';
 
   // Fetch data
-  const { data: stats, isLoading: statsLoading } = useDashboardStats();
-  const { data: transactionsData = [], isLoading: transactionsLoading } = useTransactions(10);
-  const { data: investmentsData = [], isLoading: investmentsLoading } = useInvestments();
-  const { data: goalsData = [], isLoading: goalsLoading } = useGoals();
+  const { data: stats, isLoading: _statsLoading } = useDashboardStats();
+  const { data: transactionsData = [], isLoading: _transactionsLoading } = useTransactions(10);
+  const { data: investmentsData = [], isLoading: _investmentsLoading } = useInvestments();
+  const { data: goalsData = [], isLoading: _goalsLoading } = useGoals();
 
   // Get today's events
   const today = new Date();
   const startOfDay = new Date(today.setHours(0, 0, 0, 0)).toISOString();
   const endOfDay = new Date(today.setHours(23, 59, 59, 999)).toISOString();
-  const { data: eventsData = [], isLoading: eventsLoading } = useEvents(startOfDay, endOfDay);
+  const { data: eventsData = [], isLoading: _eventsLoading } = useEvents(startOfDay, endOfDay);
 
   // Transform investments for portfolio widget
   const portfolioAssets = useMemo(() => {

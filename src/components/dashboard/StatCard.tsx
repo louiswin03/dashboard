@@ -40,14 +40,16 @@ export default function StatCard({
     spring.set(value);
   }, [spring, value]);
 
-  const formatValue = () => {
+  // Formatage de la valeur en fonction du type de donnée
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const formatValue = (val: number) => {
     switch (format) {
       case 'currency':
-        return formatCurrency(value);
+        return formatCurrency(val);
       case 'percent':
-        return `${value.toFixed(1)}%`;
+        return formatPercent(val);
       default:
-        return value.toLocaleString('fr-FR');
+        return val.toLocaleString('fr-FR');
     }
   };
 

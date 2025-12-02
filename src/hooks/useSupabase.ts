@@ -7,6 +7,8 @@ import type {
   Project,
   Event,
   TaxObligation,
+  // Revenue, // Unused
+  // Expense // Unused
 } from '../types';
 
 // ==================== AUTH HELPERS ====================
@@ -500,6 +502,7 @@ export function useDashboardStats() {
         monthlyRevenueChange: lastRevenue ? ((currentRevenue - lastRevenue) / lastRevenue) * 100 : 0,
         monthlyExpenses: currentExpensesAmount,
         monthlyExpensesChange: lastExpensesAmount ? ((currentExpensesAmount - lastExpensesAmount) / lastExpensesAmount) * 100 : 0,
+        totalDeductibleExpenses: 0, // Placeholder
         portfolioValue,
         portfolioChange,
         netProfit,

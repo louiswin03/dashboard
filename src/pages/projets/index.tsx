@@ -25,6 +25,7 @@ const statusStyles = {
   on_hold: { label: 'En pause', color: 'warning' as const },
   completed: { label: 'Terminé', color: 'success' as const },
   cancelled: { label: 'Annulé', color: 'danger' as const },
+  archived: { label: 'Archivé', color: 'default' as const },
 };
 
 export default function Projets() {
@@ -146,7 +147,7 @@ export default function Projets() {
                         </button>
                       </div>
 
-                      <h3 className="font-semibold mb-1">{project.name}</h3>
+                      <h3 className="font-semibold mb-1">{project.title || project.name}</h3>
                       {project.description && (
                         <p className="text-sm text-text-muted mb-4 line-clamp-2">{project.description}</p>
                       )}
@@ -200,7 +201,7 @@ export default function Projets() {
                   <FolderKanban className="w-5 h-5 text-accent" />
                 </div>
                 <div>
-                  <h3 className="font-semibold">{activeProject.name}</h3>
+                  <h3 className="font-semibold">{activeProject.title || activeProject.name}</h3>
                   <Badge variant={statusStyles[activeProject.status].color} className="mt-1">
                     {statusStyles[activeProject.status].label}
                   </Badge>

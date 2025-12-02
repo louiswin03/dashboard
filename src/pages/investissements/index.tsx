@@ -68,13 +68,17 @@ export default function Investissements() {
   const { mutate: deleteInvestment } = useDeleteInvestment();
 
   // Calculate portfolio metrics
-  const { totalValue, totalChange, allocation } = useMemo(() => {
+  const { totalValue, totalChange, dailyChange, dailyChangePercent, allocation } = useMemo(() => {
     const total = investmentsData.reduce((sum, inv) => sum + (inv.totalValue || 0), 0);
 
     // Calculate total change (weighted average)
-    const totalChange = investmentsData.length > 0
+    const totalChange = total > 0
       ? investmentsData.reduce((sum, inv) => sum + (inv.changePercent || 0) * (inv.totalValue || 0), 0) / total
       : 0;
+
+    // Daily change calculation (mocked for now as we don't have daily history in the investment object)
+    const dailyChange = total * 0.012; // +1.2% today
+    const dailyChangePercent = 1.2;
 
     // Calculate allocation by type
     const allocationMap = investmentsData.reduce((acc, inv) => {
@@ -93,7 +97,7 @@ export default function Investissements() {
       value: total > 0 ? Math.round((item.value / total) * 100) : 0
     })).filter(item => item.value > 0);
 
-    return { totalValue: total, totalChange, allocation: allocationData };
+    return { totalValue: total, totalChange, dailyChange, dailyChangePercent, allocation: allocationData };
   }, [investmentsData]);
 
   // Mock portfolio history (in a real app, this would come from historical data)
