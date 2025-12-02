@@ -8,7 +8,7 @@ interface Event {
   title: string;
   time: string;
   location?: string;
-  type: 'meeting' | 'deadline' | 'reminder';
+  type: 'meeting' | 'deadline' | 'reminder' | 'conference' | 'other';
 }
 
 interface UpcomingEventsProps {
@@ -20,6 +20,8 @@ const typeStyles = {
   meeting: { label: 'Réunion', color: 'bg-blue-500' },
   deadline: { label: 'Deadline', color: 'bg-danger' },
   reminder: { label: 'Rappel', color: 'bg-warning' },
+  conference: { label: 'Conférence', color: 'bg-purple-500' },
+  other: { label: 'Autre', color: 'bg-gray-500' },
 };
 
 export default function UpcomingEvents({ events, currentDate }: UpcomingEventsProps) {

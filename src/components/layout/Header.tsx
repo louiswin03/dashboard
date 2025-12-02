@@ -32,7 +32,7 @@ export default function Header({ sidebarCollapsed }: HeaderProps) {
     firstName: userData?.user_metadata?.first_name || userData?.user_metadata?.full_name?.split(' ')[0] || 'Utilisateur',
     lastName: userData?.user_metadata?.last_name || userData?.user_metadata?.full_name?.split(' ').slice(1).join(' ') || '',
     email: userData?.email || '',
-    avatar: userData?.user_metadata?.avatar_url || null,
+    avatar: (userData?.user_metadata as any)?.avatar_url || null,
   };
 
   const handleSignOut = async () => {

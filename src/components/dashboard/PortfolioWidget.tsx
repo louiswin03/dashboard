@@ -7,7 +7,7 @@ interface Asset {
   id: string;
   name: string;
   symbol: string;
-  type: 'stock' | 'crypto' | 'real_estate';
+  type: 'stock' | 'crypto' | 'real_estate' | 'other';
   value: number;
   change: number;
   allocation: number;
@@ -23,12 +23,14 @@ const typeIcons = {
   stock: DollarSign,
   crypto: Bitcoin,
   real_estate: Building2,
+  other: DollarSign,
 };
 
 const typeColors = {
   stock: 'text-blue-400 bg-blue-400/10',
   crypto: 'text-orange-400 bg-orange-400/10',
   real_estate: 'text-emerald-400 bg-emerald-400/10',
+  other: 'text-gray-400 bg-gray-400/10',
 };
 
 export default function PortfolioWidget({ assets, totalValue, totalChange }: PortfolioWidgetProps) {

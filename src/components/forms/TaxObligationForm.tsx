@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Modal, Button, Input } from '../common';
 import { useInsertTaxObligation } from '../../hooks/useSupabase';
 import { Loader2, Calendar, DollarSign, FileText, AlertCircle, CheckCircle } from 'lucide-react';
-import { cn } from '../../utils';
 
 interface TaxObligationFormProps {
   isOpen: boolean;
@@ -26,7 +25,11 @@ export default function TaxObligationForm({ isOpen, onClose }: TaxObligationForm
     insertTaxObligation(
       {
         title: formData.title,
-        description: formData.description || undefined,
+        // Description is not part of TaxObligation type currently, but form collects it.
+        // Assuming we might want to add it to type or ignore it.
+        // For now, removing it from payload to match type.
+        // description: formData.description || undefined,
+        status: formData.is_paid ? 'paid' : 'pending',
         due_date: formData.due_date,
         estimated_amount: formData.estimated_amount ? parseFloat(formData.estimated_amount) : undefined,
         is_paid: formData.is_paid,

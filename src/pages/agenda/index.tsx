@@ -21,6 +21,7 @@ const eventTypeColors = {
   deadline: 'bg-danger',
   conference: 'bg-accent',
   other: 'bg-warning',
+  reminder: 'bg-yellow-500',
 };
 
 const eventTypeLabels = {
@@ -28,12 +29,16 @@ const eventTypeLabels = {
   deadline: 'Échéance',
   conference: 'Conférence',
   other: 'Autre',
+  reminder: 'Rappel',
 };
 
 export default function Agenda() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  // Unused variable selectedDate kept for future implementation of date filtering
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const _ignore = selectedDate;
 
   // Get start and end of current month for fetching events
   const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).toISOString();

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Button, Input } from '../common';
 import { useInsertEvent } from '../../hooks/useSupabase';
-import { Loader2, Calendar, Clock, MapPin, FileText, Tag } from 'lucide-react';
+import { Loader2, Clock, MapPin, FileText, Tag } from 'lucide-react';
 import { cn } from '../../utils';
 import type { EventType } from '../../types';
 

@@ -2,9 +2,9 @@
 export type InvestmentType = 'stock' | 'crypto' | 'real_estate' | 'other';
 export type GoalCategory = 'business' | 'investment' | 'savings';
 export type GoalStatus = 'active' | 'completed' | 'archived';
-export type ProjectStatus = 'active' | 'completed' | 'archived';
+export type ProjectStatus = 'planning' | 'active' | 'on_hold' | 'completed' | 'cancelled' | 'archived';
 export type ProjectPriority = 'high' | 'medium' | 'low';
-export type EventType = 'meeting' | 'deadline' | 'reminder';
+export type EventType = 'meeting' | 'deadline' | 'conference' | 'reminder' | 'other';
 export type TransactionType = 'revenue' | 'expense';
 
 // User Profile (Extension de auth.users)
@@ -81,11 +81,16 @@ export interface Project {
   id: string;
   user_id: string;
   title: string;
+  name?: string; // Some code uses name instead of title
   description?: string;
   status: ProjectStatus;
   priority: ProjectPriority;
   progress: number;
+  start_date?: string;
+  end_date?: string;
   due_date?: string;
+  budget?: number;
+  revenue_goal?: number;
   created_at: string;
   updated_at: string;
   tasks?: Task[];
@@ -121,6 +126,7 @@ export interface TaxObligation {
   user_id: string;
   title: string;
   amount?: number;
+  estimated_amount?: number;
   due_date: string;
   status: string;
   is_paid: boolean;
@@ -133,6 +139,7 @@ export interface DashboardStats {
   monthlyRevenueChange: number;
   monthlyExpenses: number;
   monthlyExpensesChange: number;
+  totalDeductibleExpenses?: number;
   portfolioValue: number;
   portfolioChange: number;
   netProfit: number;

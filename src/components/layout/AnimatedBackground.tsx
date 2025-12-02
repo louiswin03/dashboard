@@ -1,4 +1,36 @@
 import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+
+function Particle() {
+  const [style, setStyle] = useState({});
+  const [transition, setTransition] = useState({});
+
+  useEffect(() => {
+    setStyle({
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+    });
+    setTransition({
+      duration: 3 + Math.random() * 4,
+      repeat: Infinity,
+      ease: "easeInOut",
+      delay: Math.random() * 2,
+    });
+  }, []);
+
+  return (
+    <motion.div
+      className="absolute w-1 h-1 bg-accent/30 rounded-full"
+      style={style}
+      animate={{
+        y: [0, -30, 0],
+        opacity: [0.2, 0.8, 0.2],
+        scale: [1, 1.5, 1],
+      }}
+      transition={transition}
+    />
+  );
+}
 
 export default function AnimatedBackground() {
   return (
@@ -53,25 +85,7 @@ export default function AnimatedBackground() {
 
       {/* Floating Particles */}
       {[...Array(15)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 bg-accent/30 rounded-full"
-          style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-          }}
-          animate={{
-            y: [0, -30, 0],
-            opacity: [0.2, 0.8, 0.2],
-            scale: [1, 1.5, 1],
-          }}
-          transition={{
-            duration: 3 + Math.random() * 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: Math.random() * 2,
-          }}
-        />
+        <Particle key={i} />
       ))}
 
       {/* Grid Pattern */}
